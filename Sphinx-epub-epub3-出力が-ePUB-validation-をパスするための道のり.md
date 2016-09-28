@@ -18,6 +18,10 @@ CPython 3.5.2 公式ドキュメント(原文)に対して epub3 ビルダで生
 * Chrome 拡張の EMS Epub Reader では読めていない(エラーとは言われていないようだが真っ白ページ)
 *  [IDPF の epubcheck](https://github.com/IDPF/epubcheck/releases) にかけると、11743 件のエラー。
 
+# 「Entity 'xxx' not defined」以外の全エラー #
+「Entity 'xxx' not defined」は自明なので省略。
+
+
 # STEP1: Entity 'xxx' not defined 問題 #
 ひとまずこの問題の解決だけはすぐに出来そう。
 
