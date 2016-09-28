@@ -121,3 +121,23 @@ html 5 で廃止された属性。当然「代わりに css を使え!」が正�
 …これはどこでやってる? Sphinx なのか CPython 固有なのか…??
 
 …ぎょえぇ…。これ、docutils の問題だ…。 `docutils/writers/html4css1/__init__.py`。波及し過ぎだわこりゃ。
+
+***
+どうやら docutils の trunk に html5 対応が入っているらしいとわかったので、試しに [trunk](https://sourceforge.net/p/docutils/code/HEAD/tarball) を使ってみた。
+
+試しに、なので、直接 sphinx/builders/html.py を3箇所。import は:
+```python
+#from docutils.writers.html4css1 import Writer, HTMLTranslator as BaseTranslator
+from docutils.writers.html5_polyglot import Writer, HTMLTranslator as BaseTranslator
+```
+と。インターフェイスが一つだけ違っており、set_first_last がない。が、set_first_last が依存しているメソッドはそのままなので対応は容易(2箇所):
+
+```python
+        #self.set_first_last(node)
+        self.set_class_on_child(node, 'first', 0)
+        self.set_class_on_child(node, 'last', -1)
+```
+
+この改造だけで frame, rules 属性は使わなくなってくれた。
+
+ただ、この置き換えは別のエラーを少し増やしてしまう模様。ちゃんと公式版が出るまで待ったほうが良いのは確かなようだ。
