@@ -102,7 +102,7 @@ def _unescape_for_html5(s):
 epub、epub3 ビルダだけの問題とは言えず、もはや html5 ビルダを考えなければならないのであろう、という将来像はひとまず置いておくにしても、この変換をどこに入れるのが良い? というのと、そもそもは逆変換するのではなく「"amp", "lt", "gt", "quot", "apos" 以外は変換しない」が正解なのだがどこでやっているのかまだ見つけれてない。
 
 ***
-docutils の trunk に html5 対応が入っていることがわかった。試しに(先の置換をやめつつ) docutils.writers.html5_polyglot に置き換えてみたところ、Entity 'xxx' not defined 問題はどうやら消えた模様。ので「docutils 1.3 公式」が出て html5 用ビルダを書く、というのが多分正解。(ただし本日時点 snapshot を使うだけだと問題が減るだけというわけにはいかず、別の問題が少し増えるみたい。)
+docutils の trunk に html5 対応が入っていることがわかった。試しに(先の置換をやめつつ) docutils.writers.html5_polyglot に置き換えてみたが、Entity 'xxx' not defined 問題は消えない。公式リリース時には解消するだろうか?
 
 ## STEP4: 廃止要素のうち置き換えが容易と思われるもの ##
 ### &lt;tt&gt; ###
