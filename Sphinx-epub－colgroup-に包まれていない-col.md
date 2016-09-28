@@ -29,7 +29,7 @@ available for other Python developers to use under open source license terms.</p
 <p>This allows Python users to share and collaborate effectively, benefiting
 ```
 
-docutils の trunk に html5 対応を試しに入れてみるとこの問題は消える模様。
+docutils の trunk にある html5 対応を試しに入れてみるとこの問題は消える模様。
 
 ただ、そもそも唐突な col が html4 で許されていたのかどうか? DTD 読まないとわからないか…:
 
