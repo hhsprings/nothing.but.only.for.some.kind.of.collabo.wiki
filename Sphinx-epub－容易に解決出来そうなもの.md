@@ -100,3 +100,44 @@ def _unescape_for_html5(s):
 これを使って sphinx/builders/html.py の handle_page 内で逆変換を仮で入れて出力してみた。Readium はどうやらこの問題だけを致命傷扱いしていたらしく、この改造一つだけで「問題なく読めているようにみえる」ようになった。(EMS Epub Reader の状況はまったく変わらず。)
 
 epub、epub3 ビルダだけの問題とは言えず、もはや html5 ビルダを考えなければならないのであろう、という将来像はひとまず置いておくにしても、この変換をどこに入れるのが良い? というのと、そもそもは逆変換するのではなく「"amp", "lt", "gt", "quot", "apos" 以外は変換しない」が正解なのだがどこでやっているのかまだ見つけれてない。
+
+## STEP4: 廃止要素のうち置き換えが容易と思われるもの ##
+### &lt;tt&gt; ###
+* ERROR(RSC-005):
+
+> Error while parsing file 'element "tt" not allowed here; expected the
+> element end-tag, text or element "a", "abbr", "area", "audio", "b",
+> "bdi", "bdo", "br", "button", "canvas", "cite", "code", "command",
+> "datalist", "del", "dfn", "em", "embed", "i", "iframe", "img",
+> "input", "ins", "kbd", "keygen", "label", "link", "map", "mark",
+> "meta", "meter", "ns1:switch", "ns2:math", "ns3:svg", "object",
+> "output", "progress", "q", "ruby", "s", "samp", "script", "select",
+> "small", "span", "strong", "sub", "sup", "textarea", "time", "u",
+> "var", "video" or "wbr" (with xmlns:ns1="http://www.idpf.org/2007/ops"
+> xmlns:ns2="http://www.w3.org/1998/Math/MathML"
+> xmlns:ns3="http://www.w3.org/2000/svg")'.
+
+* pos: build/epub3/Python.epub/download.xhtml(77,19), etc:
+
+```html
+  </tr>
+ <tr><td>EPUB</td>
+    <td><a href="https://docs.python.org/ftp/python/doc/3.5.2/python-3.5.2-docs.epub">Download</a> (ca. 4.5 MB)</td>
+    <td></td>
+  </tr>
+</table>
+
+<p>These archives contain all the content in the documentation.</p>
+
+<p>HTML Help (<tt>.chm</tt>) files are made available in the "Windows" section <!-- error pos (77) -->
+on the <a href="https://www.python.org/download/releases/3.5.2/">Python
+download page</a>.</p>
+
+
+<h2>Unpacking</h2>
+
+<p>Unix users should download the .tar.bz2 archives; these are bzipped tar
+archives and can be handled in the usual way using tar and the bzip2
+program. The <a href="http://www.info-zip.org">InfoZIP</a> unzip program can be
+used to handle the ZIP archives if desired. The .tar.bz2 archives provide the
+```
