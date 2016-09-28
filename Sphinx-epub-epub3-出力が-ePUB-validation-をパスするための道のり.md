@@ -32,7 +32,8 @@ _name2codepoint4html5rgx = re.compile(r"&({});".format("|".join(
 def _unescape_for_html5(s):
     def _sub(m):
         n = m.group(1)
-        return str(name2codepoint.get(n, n))
+        num = name2codepoint.get(n)
+        return "#{}".format(num) if num else n
     return _name2codepoint4html5rgx.sub(_sub, s)
 ```
 
