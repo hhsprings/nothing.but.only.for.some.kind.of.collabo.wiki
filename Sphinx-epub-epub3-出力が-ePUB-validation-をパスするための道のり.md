@@ -9,4 +9,5 @@
  * [[width, align, valign, cellpadding, cellspacing|Sphinx epub－width, align, valign, cellpadding, cellspacing]]
  * [[ul→span→li|Sphinx epub－ul→span→li]]
 * [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]]
+* [[Referenced resource could not be found|Sphinx epub－Referenced resource could not be found]]
 * [[未整理(調査中)|Sphinx epub－未整理]]
