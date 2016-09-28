@@ -18,8 +18,9 @@ CPython 3.5.2 公式ドキュメント(原文)に対して epub3 ビルダで生
 * Chrome 拡張の EMS Epub Reader では読めていない(エラーとは言われていないようだが真っ白ページ)
 *  [IDPF の epubcheck](https://github.com/IDPF/epubcheck/releases) にかけると、11743 件のエラー。
 
-# 「Entity 'xxx' not defined」以外の全エラー #
-「Entity 'xxx' not defined」は自明なので省略。
+# 一筋縄ではいかない全エラー #
+* dc:description 問題は今でも解決できる。
+* 「Entity 'xxx' not defined」は自明で、比較的対応しやすいはず。
 
 ## ERROR(RSC-005) ##
 > Error while parsing file 'attribute "align" not allowed here; expected
@@ -594,42 +595,6 @@ been GPL-compatible; the table below summarizes the various releases.</p>
 ```
 
 ## ERROR(RSC-005) ##
-> Error while parsing file 'character content of element
-> "dc:description" invalid; must be a string with length at least 1
-> (actual length was 0)'.
-
-* pos: build/epub3/Python.epub/content.opf(8,38), etc:
-
-```html
-<?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" version="3.0" xml:lang="en"
-      unique-identifier="unknown">
-  <metadata xmlns:opf="http://www.idpf.org/2007/opf"
-        xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:language>en</dc:language>
-    <dc:title>Python 3.5.2 documentation</dc:title>
-    <dc:description></dc:description> <!-- error pos (8) -->
-    <dc:creator>Python Documentation Authors</dc:creator>
-    <dc:contributor>unknown</dc:contributor>
-    <dc:publisher>Python Software Foundation</dc:publisher>
-    <dc:rights>2001-2016, Python Software Foundation</dc:rights>
-    <dc:identifier id="unknown">unknown</dc:identifier>
-    <dc:date>2016-09-28T02:59:42Z</dc:date>
-    <meta property="dcterms:modified">2016-09-28T02:59:42Z</meta>
-  </metadata>
-  <manifest>
-    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
-```
-
-これは epub/epub3 ビルダだけで解決出来そう。もしくは、CPython Docs の conf.py に epub3_description を埋めるのが正しい? かな。(とはいえ現状 CPython は epub3 を出そうともしてないので、「やるなら忘れずに」てことか。) conf.py に以下を挿入:
-
-```python
-epub3_description = 'Python Documentation.'  # just for example...
-```
-
-これで再生成すればこのエラーは消える。のでいずれにせよこれはビルダの問題ではない、ということでたぶん良い。
-
-## ERROR(RSC-005) ##
 > Error while parsing file 'element "col" not allowed here; expected the
 > element end-tag or element "caption", "colgroup", "tbody", "tfoot",
 > "thead" or "tr"'.
@@ -893,7 +858,43 @@ can only approximate.</p>
 that will be the numerator and denominator of the resulting fraction.</p>
 ```
 
-# STEP1: Entity 'xxx' not defined 問題 #
+# Step1: まずは conf.py の設定を忘れずに #
+> Error while parsing file 'character content of element
+> "dc:description" invalid; must be a string with length at least 1
+> (actual length was 0)'.
+
+* pos: build/epub3/Python.epub/content.opf(8,38), etc:
+
+```html
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" xml:lang="en"
+      unique-identifier="unknown">
+  <metadata xmlns:opf="http://www.idpf.org/2007/opf"
+        xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:language>en</dc:language>
+    <dc:title>Python 3.5.2 documentation</dc:title>
+    <dc:description></dc:description> <!-- error pos (8) -->
+    <dc:creator>Python Documentation Authors</dc:creator>
+    <dc:contributor>unknown</dc:contributor>
+    <dc:publisher>Python Software Foundation</dc:publisher>
+    <dc:rights>2001-2016, Python Software Foundation</dc:rights>
+    <dc:identifier id="unknown">unknown</dc:identifier>
+    <dc:date>2016-09-28T02:59:42Z</dc:date>
+    <meta property="dcterms:modified">2016-09-28T02:59:42Z</meta>
+  </metadata>
+  <manifest>
+    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
+```
+
+これは CPython Docs の conf.py に epub3_description を埋めるのが正しい? かな。(とはいえ現状 CPython は epub3 を出そうともしてないので、「やるなら忘れずに」てことか。) conf.py に以下を挿入:
+
+```python
+epub3_description = 'Python Documentation.'  # just for example...
+```
+
+これで再生成すればこのエラーは消える。のでいずれにせよこれはビルダの問題ではない、ということでたぶん良い。
+
+# STEP2: Entity 'xxx' not defined 問題 #
 ひとまずこの問題の解決だけはすぐに出来そう。
 
 html5 で許される実体参照は "amp", "lt", "gt", "quot", "apos" のみ、とのことで、これら以外の html 4.01 とかで定義されていたものは「そのままリテラルで」もしくは数値参照にすべし、ということらしい。このため、「実体参照に変換する」処理を避けるか、もしくは「逆変換」すれば良い、となる。逆変換のアプローチであればたとえば:
