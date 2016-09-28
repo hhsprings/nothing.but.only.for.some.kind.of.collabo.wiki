@@ -28,5 +28,4 @@ GMT).  The acronym UTC is not a mistake but a compromise between English and
 French.</li>
 ```
 
-「html5対応」としてやらないと多分クロスブラウザ問題に直面する。とはいえ、&lt;li id="index-2"&gt; か &lt;li&gt;&lt;span id="index-2"&gt; ということだとは思う。これは誰がやっている?
-
+「html5対応」としてやらないと多分クロスブラウザ問題に直面する。とはいえ、&lt;li id="index-2"&gt; か &lt;li&gt;&lt;span id="index-2"&gt; ということだとは思う。これは誰がやっている? Sphinx な気がするが…?
