@@ -1,0 +1,63 @@
+* ERROR(RSC-005):
+
+> Error while parsing file 'attribute "frame" not allowed here; expected
+> attribute "about", "accesskey", "aria-activedescendant", "aria-
+> atomic", "aria-autocomplete", "aria-busy", "aria-checked", "aria-
+> controls", "aria-describedat", "aria-describedby", "aria-disabled",
+> "aria-dropeffect", "aria-expanded", "aria-flowto", "aria-grabbed",
+> "aria-haspopup", "aria-hidden", "aria-invalid", "aria-label", "aria-
+> labelledby", "aria-level", "aria-live", "aria-multiline", "aria-
+> multiselectable", "aria-orientation", "aria-owns", "aria-posinset",
+> "aria-pressed", "aria-readonly", "aria-relevant", "aria-required",
+> "aria-selected", "aria-setsize", "aria-sort", "aria-valuemax", "aria-
+> valuemin", "aria-valuenow", "aria-valuetext", "border", "content",
+> "contenteditable", "contextmenu", "datatype", "dir", "draggable",
+> "dropzone", "hidden", "id", "inlist", "itemid", "itemprop", "itemref",
+> "itemscope", "itemtype", "lang", "ns1:type", "ns2:alphabet", "ns2:ph",
+> "onabort", "onblur", "oncanplay", "oncanplaythrough", "onchange",
+> "onclick", "oncontextmenu", "ondblclick", "ondrag", "ondragend",
+> "ondragenter", "ondragleave", "ondragover", "ondragstart", "ondrop",
+> "ondurationchange", "onemptied", "onended", "onerror", "onfocus",
+> "oninput", "oninvalid", "onkeydown", "onkeypress", "onkeyup",
+> "onload", "onloadeddata", "onloadedmetadata", "onloadstart",
+> "onmousedown", "onmousemove", "onmouseout", "onmouseover",
+> "onmouseup", "onmousewheel", "onpause", "onplay", "onplaying",
+> "onprogress", "onratechange", "onreadystatechange", "onreset",
+> "onscroll", "onseeked", "onseeking", "onselect", "onshow",
+> "onstalled", "onsubmit", "onsuspend", "ontimeupdate",
+> "onvolumechange", "onwaiting", "prefix", "property", "rel",
+> "resource", "rev", "role", "spellcheck", "style", "tabindex", "title",
+> "typeof", "vocab", "xml:base", "xml:lang" or "xml:space" (with
+> xmlns:ns1="http://www.idpf.org/2007/ops"
+> xmlns:ns2="http://www.w3.org/2001/10/synthesis")'.
+
+* pos: build/epub3/Python.epub/distributing/index.xhtml(51,62), etc:
+
+```html
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="distributing-python-modules">
+<span id="distributing-index"></span><h1>Distributing Python Modules</h1>
+<table class="docutils field-list" frame="void" rules="none"> <!-- error pos (51) -->
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Email:</th><td class="field-body"><a class="reference external" href="mailto:distutils-sig&#37;&#52;&#48;python&#46;org">distutils-sig<span>&#64;</span>python<span>&#46;</span>org</a></td>
+</tr>
+</tbody>
+</table>
+<p>As a popular open source development project, Python has an active
+supporting community of contributors and users that also make their software
+available for other Python developers to use under open source license terms.</p>
+```
+
+html 5 で廃止された属性。当然「代わりに css を使え!」が正論。
+
+ただ…、経験則として table 周りは歴史的にクロスブラウザ問題が頻発してたはず。なので、「html 4 で出力したいなら現状維持、html5 は html5 として対応」が安全、かもしれない。
+
+…これはどこでやってる? Sphinx なのか CPython 固有なのか…??
