@@ -1,7 +1,6 @@
-# Sphinx epub/epub3 出力が ePUB validation をパスするための道のり #
 たぶん長い道のり。
 
-## 動機と現状 ##
+# 動機と現状 #
 
 Sphinx が生成する ePub を扱えるビューワを増やしたい。あわよくば、Google Play Books など「need to pass the strict ePub validation requirements」なビューワが扱えるようにしたい。
 
