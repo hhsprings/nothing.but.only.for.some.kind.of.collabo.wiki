@@ -621,6 +621,14 @@ been GPL-compatible; the table below summarizes the various releases.</p>
     <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
 ```
 
+これは epub/epub3 ビルダだけで解決出来そう。もしくは、CPython Docs の conf.py に epub3_description を埋めるのが正しい? かな。(とはいえ現状 CPython は epub3 を出そうともしてないので、「やるなら忘れずに」てことか。) conf.py に以下を挿入:
+
+```python
+epub3_description = 'Python Documentation.'  # just for example...
+```
+
+これで再生成すればこのエラーは消える。のでいずれにせよこれはビルダの問題ではない、ということでたぶん良い。
+
 ## ERROR(RSC-005) ##
 > Error while parsing file 'element "col" not allowed here; expected the
 > element end-tag or element "caption", "colgroup", "tbody", "tfoot",
