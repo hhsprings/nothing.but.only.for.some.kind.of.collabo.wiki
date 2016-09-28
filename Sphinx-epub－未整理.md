@@ -632,44 +632,6 @@ GMT).  The acronym UTC is not a mistake but a compromise between English and
 French.</li>
 ```
 
-## ERROR(RSC-005) ##
-> Error while parsing file 'element "tt" not allowed here; expected the
-> element end-tag, text or element "a", "abbr", "area", "audio", "b",
-> "bdi", "bdo", "br", "button", "canvas", "cite", "code", "command",
-> "datalist", "del", "dfn", "em", "embed", "i", "iframe", "img",
-> "input", "ins", "kbd", "keygen", "label", "link", "map", "mark",
-> "meta", "meter", "ns1:switch", "ns2:math", "ns3:svg", "object",
-> "output", "progress", "q", "ruby", "s", "samp", "script", "select",
-> "small", "span", "strong", "sub", "sup", "textarea", "time", "u",
-> "var", "video" or "wbr" (with xmlns:ns1="http://www.idpf.org/2007/ops"
-> xmlns:ns2="http://www.w3.org/1998/Math/MathML"
-> xmlns:ns3="http://www.w3.org/2000/svg")'.
-
-* pos: build/epub3/Python.epub/download.xhtml(77,19), etc:
-
-```html
-  </tr>
- <tr><td>EPUB</td>
-    <td><a href="https://docs.python.org/ftp/python/doc/3.5.2/python-3.5.2-docs.epub">Download</a> (ca. 4.5 MB)</td>
-    <td></td>
-  </tr>
-</table>
-
-<p>These archives contain all the content in the documentation.</p>
-
-<p>HTML Help (<tt>.chm</tt>) files are made available in the "Windows" section <!-- error pos (77) -->
-on the <a href="https://www.python.org/download/releases/3.5.2/">Python
-download page</a>.</p>
-
-
-<h2>Unpacking</h2>
-
-<p>Unix users should download the .tar.bz2 archives; these are bzipped tar
-archives and can be handled in the usual way using tar and the bzip2
-program. The <a href="http://www.info-zip.org">InfoZIP</a> unzip program can be
-used to handle the ZIP archives if desired. The .tar.bz2 archives provide the
-```
-
 ## ERROR(RSC-007) ##
 > Referenced resource could not be found in the EPUB.
 
