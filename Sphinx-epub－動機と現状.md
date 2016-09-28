@@ -1,5 +1,3 @@
-# 動機と現状 #
-
 Sphinx が生成する ePub を扱えるビューワを増やしたい。あわよくば、Google Play Books など「need to pass the strict ePub validation requirements」なビューワが扱えるようにしたい。
 
 CPython 3.5.2 公式ドキュメント(原文)に対して epub3 ビルダで生成した ePub:
