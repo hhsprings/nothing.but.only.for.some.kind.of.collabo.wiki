@@ -4,5 +4,6 @@
 * [[容易に解決出来そうなもの|Sphinx epub－容易に解決出来そうなもの]]
 * 問題点は明らかだが安直には直せない
  * [[dl、dt、dd の使い方誤り、らしい|Sphinx epub－dl、dt、dd の使い方誤り、らしい]]
+ * [[table の frame 属性|Sphinx epub－table の frame 属性]]
 * [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]]
 * [[未整理(調査中)|Sphinx epub－未整理]]
