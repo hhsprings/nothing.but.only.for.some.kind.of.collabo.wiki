@@ -751,6 +751,8 @@ that will be the numerator and denominator of the resulting fraction.</p>
 
 「%」の問題のようだ。誰が悪い、これ? たとえば 'http://schemers.org/Documents/Standards/R5RS/HTML/r5rs-Z-H-9.html#%25_sec_6.2' で 'http://schemers.org/Documents/Standards/R5RS/HTML/r5rs-Z-H-9.html#%_sec_6.2' に飛べる。ビルダでの措置は可能かもしれないけれど、ドキュメントの記述として「valid な URL を書け!」という話でもあるか? とはいえ執筆者にこれを求めるのは結構キツい気がする。
 
+と思ったが、CPython のドキュメントに限ればこれはどうやら一箇所だけ。CPython のドキュメントとして修正すれば良い、という結論でも良いかもしれない。
+
 
 ## ERROR(RSC-007) ##
 > Referenced resource could not be found in the EPUB.
