@@ -141,3 +141,13 @@ archives and can be handled in the usual way using tar and the bzip2
 program. The <a href="http://www.info-zip.org">InfoZIP</a> unzip program can be
 used to handle the ZIP archives if desired. The .tar.bz2 archives provide the
 ```
+
+tt はいずれにせよ html 4 の世界でも「推奨されない」扱いになりつつあるので、無条件に置き換えて良いのではないか。なお、この「chm」は CPython 独自の template の「Doc/tools/templates/download.html」。この一箇所だけらしい。ので Sphinx での対応は必要ない(Sphinx 自体は tt で何かを書き出そうとはしていない模様)。
+
+[w3schools.com](http://www.w3schools.com/tags/tag_tt.asp)での説明:
+
+> If &lt;tt&gt; was used for marking up keyboard input, consider the &lt;kbd&gt; element; for variables, consider the &lt;var&gt; element; for computer code, consider the &lt;code&gt; element; and for computer output, consider the &lt;samp&gt; element, or use CSS instead.
+
+> CSS syntax: &lt;p style="font-family:'Lucida Console', monospace"&gt;
+
+kbd, var, code, samp に収まらない例はあるはず。なので kbd, var, code, samp に頑張って置き換えることを「せずに」シンプルに style をダイレクトに突っ込むか、class 指定して css にスタイルを追い出すだけ、というアプローチがおそらく一番無難で素直。
