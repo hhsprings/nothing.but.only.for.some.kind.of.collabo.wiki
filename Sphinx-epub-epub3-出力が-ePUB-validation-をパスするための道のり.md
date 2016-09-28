@@ -36,7 +36,7 @@ def _unescape_for_html5(s):
     return _name2codepoint4html5rgx.sub(_sub, s)
 ```
 
-これを使って sphinx/builders/html.py の handle_page 内で逆変換を仮で入れて出力してみた。Readium はどうやらこの問題だけを致命傷扱いしていたらしく、この改造一つだけで「問題なく読めているようにみえる」ようになった。
+これを使って sphinx/builders/html.py の handle_page 内で逆変換を仮で入れて出力してみた。Readium はどうやらこの問題だけを致命傷扱いしていたらしく、この改造一つだけで「問題なく読めているようにみえる」ようになった。(EMS Epub Reader の状況はまったく変わらず。)
 
 epub、epub3 ビルダだけの問題とは言えず、もはや html5 ビルダを考えなければならないのであろう、という将来像はひとまず置いておくにしても、この変換をどこに入れるのが良い? というのと、そもそもは逆変換するのではなく「"amp", "lt", "gt", "quot", "apos" 以外は変換しない」が正解なのだがどこでやっているのかまだ見つけれてない。
 
