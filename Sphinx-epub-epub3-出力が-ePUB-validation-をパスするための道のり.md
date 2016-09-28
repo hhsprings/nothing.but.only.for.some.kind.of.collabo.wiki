@@ -5,5 +5,6 @@
 * 問題点は明らかだが安直には直せない
  * [[dl、dt、dd の使い方誤り、らしい|Sphinx epub－dl、dt、dd の使い方誤り、らしい]]
  * [[table の frame, rules 属性|Sphinx epub－table の frame, rules 属性]]
+ * [[colgroup に包まれていない col|Sphinx epub－colgroup に包まれていない col]]
 * [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]]
 * [[未整理(調査中)|Sphinx epub－未整理]]
