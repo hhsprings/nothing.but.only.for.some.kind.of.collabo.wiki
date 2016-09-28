@@ -1,6 +1,5 @@
-# 未整理もしくは調査中 #
+* ERROR(RSC-011):
 
-## ERROR(RSC-011) ##
 > Found a reference to a resource that is not a spine item.
 
 * pos: build/epub3/Python.epub/about.xhtml(39,33), etc:
@@ -27,3 +26,5 @@
             
   <div class="section" id="about-these-documents">
 ```
+
+Sphinx か CPython 固有か。docutils ではない気がする。
