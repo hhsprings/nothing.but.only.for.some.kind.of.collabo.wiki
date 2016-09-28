@@ -21,3 +21,22 @@ CPython 3.5.2 公式ドキュメント(原文)に対して epub3 ビルダで生
 # STEP1: Entity 'xxx' not defined 問題 #
 ひとまずこの問題の解決だけはすぐに出来そう。
 
+html5 で許される実体参照は "amp", "lt", "gt", "quot", "apos" のみ、とのことで、これら以外の html 4.01 とかで定義されていたものは「そのままリテラルで」もしくは数値参照にすべし、ということらしい。このため、「実体参照に変換する」処理を避けるか、もしくは「逆変換」すれば良い、となる。逆変換のアプローチであればたとえば:
+
+```python
+import re
+from htmlentitydefs import name2codepoint
+_name2codepoint4html5rgx = re.compile(r"&({});".format("|".join(
+    (n for n in name2codepoint if n not in ("amp", "lt", "gt", "quot", "apos")))))
+
+def _unescape_for_html5(s):
+    def _sub(m):
+        n = m.group(1)
+        return str(name2codepoint.get(n, n))
+    return _name2codepoint4html5rgx.sub(_sub, s)
+```
+
+これを使って sphinx/builders/html.py の handle_page 内で逆変換を仮で入れて出力してみた。Readium はどうやらこの問題だけを致命傷扱いしていたらしく、この改造一つだけで「問題なく読めているようにみえる」ようになった。
+
+epub、epub3 ビルダだけの問題とは言えず、もはや html5 ビルダを考えなければならないのであろう、という将来像はひとまず置いておくにしても、この変換をどこに入れるのが良い? というのと、そもそもは逆変換するのではなく「"amp", "lt", "gt", "quot", "apos" 以外は変換しない」が正解なのだがどこでやっているのかまだ見つけれてない。
+
