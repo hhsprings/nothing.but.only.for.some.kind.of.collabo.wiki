@@ -7,5 +7,6 @@
  * [[table の frame, rules 属性|Sphinx epub－table の frame, rules 属性]]
  * [[colgroup に包まれていない col|Sphinx epub－colgroup に包まれていない col]]
  * [[width, align, valign, cellpadding, cellspacing|Sphinx epub－width, align, valign, cellpadding, cellspacing]]
+ * [[ul→span→li|Sphinx epub－ul→span→li]]
 * [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]]
 * [[未整理(調査中)|Sphinx epub－未整理]]
