@@ -1,5 +1,3 @@
-# dl、dt/dd の使い方誤り、らしい #
-
 * ERROR(RSC-005):
 
 > Error while parsing file 'element "dl" incomplete; missing required
