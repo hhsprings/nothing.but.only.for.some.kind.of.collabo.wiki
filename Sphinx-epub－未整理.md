@@ -402,37 +402,6 @@ been GPL-compatible; the table below summarizes the various releases.</p>
 ```
 
 ## ERROR(RSC-005) ##
-> Error while parsing file 'element "col" not allowed here; expected the
-> element end-tag or element "caption", "colgroup", "tbody", "tfoot",
-> "thead" or "tr"'.
-
-* pos: build/epub3/Python.epub/distributing/index.xhtml(52,27), etc:
-
-```html
-    </div>  
-
-    <div class="document">
-      <div class="documentwrapper">
-          <div class="body" role="main">
-            
-  <div class="section" id="distributing-python-modules">
-<span id="distributing-index"></span><h1>Distributing Python Modules</h1>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" /> <!-- error pos (52) -->
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field-odd field"><th class="field-name">Email:</th><td class="field-body"><a class="reference external" href="mailto:distutils-sig&#37;&#52;&#48;python&#46;org">distutils-sig<span>&#64;</span>python<span>&#46;</span>org</a></td>
-</tr>
-</tbody>
-</table>
-<p>As a popular open source development project, Python has an active
-supporting community of contributors and users that also make their software
-available for other Python developers to use under open source license terms.</p>
-<p>This allows Python users to share and collaborate effectively, benefiting
-```
-
-
-## ERROR(RSC-005) ##
 > Error while parsing file 'element "span" not allowed here; expected
 > the element end-tag or element "li"'.
 
