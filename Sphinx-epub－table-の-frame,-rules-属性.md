@@ -56,6 +56,64 @@ supporting community of contributors and users that also make their software
 available for other Python developers to use under open source license terms.</p>
 ```
 
+* ERROR(RSC-005):
+
+> Error while parsing file 'attribute "rules" not allowed here; expected
+> attribute "about", "accesskey", "aria-activedescendant", "aria-
+> atomic", "aria-autocomplete", "aria-busy", "aria-checked", "aria-
+> controls", "aria-describedat", "aria-describedby", "aria-disabled",
+> "aria-dropeffect", "aria-expanded", "aria-flowto", "aria-grabbed",
+> "aria-haspopup", "aria-hidden", "aria-invalid", "aria-label", "aria-
+> labelledby", "aria-level", "aria-live", "aria-multiline", "aria-
+> multiselectable", "aria-orientation", "aria-owns", "aria-posinset",
+> "aria-pressed", "aria-readonly", "aria-relevant", "aria-required",
+> "aria-selected", "aria-setsize", "aria-sort", "aria-valuemax", "aria-
+> valuemin", "aria-valuenow", "aria-valuetext", "border", "content",
+> "contenteditable", "contextmenu", "datatype", "dir", "draggable",
+> "dropzone", "hidden", "inlist", "itemid", "itemprop", "itemref",
+> "itemscope", "itemtype", "lang", "ns1:type", "ns2:alphabet", "ns2:ph",
+> "onabort", "onblur", "oncanplay", "oncanplaythrough", "onchange",
+> "onclick", "oncontextmenu", "ondblclick", "ondrag", "ondragend",
+> "ondragenter", "ondragleave", "ondragover", "ondragstart", "ondrop",
+> "ondurationchange", "onemptied", "onended", "onerror", "onfocus",
+> "oninput", "oninvalid", "onkeydown", "onkeypress", "onkeyup",
+> "onload", "onloadeddata", "onloadedmetadata", "onloadstart",
+> "onmousedown", "onmousemove", "onmouseout", "onmouseover",
+> "onmouseup", "onmousewheel", "onpause", "onplay", "onplaying",
+> "onprogress", "onratechange", "onreadystatechange", "onreset",
+> "onscroll", "onseeked", "onseeking", "onselect", "onshow",
+> "onstalled", "onsubmit", "onsuspend", "ontimeupdate",
+> "onvolumechange", "onwaiting", "prefix", "property", "rel",
+> "resource", "rev", "role", "spellcheck", "style", "tabindex", "title",
+> "typeof", "vocab", "xml:base", "xml:lang" or "xml:space" (with
+> xmlns:ns1="http://www.idpf.org/2007/ops"
+> xmlns:ns2="http://www.w3.org/2001/10/synthesis")'.
+
+* pos: build/epub3/Python.epub/distutils/configfile.xhtml(159,69), etc:
+
+```html
+<div class="admonition seealso">
+<p class="first admonition-title">See also</p>
+<dl class="last docutils">
+<dt><a class="reference internal" href="../install/index.xhtml#inst-config-syntax"><span class="std std-ref">Syntax of config files</span></a> in &#8220;Installing Python Modules&#8221;</dt>
+<dd>More information on the configuration files is available in the manual for
+system administrators.</dd>
+</dl>
+</div>
+<p class="rubric">Footnotes</p>
+<table class="docutils footnote" frame="void" id="id2" rules="none"> <!-- error pos (159) -->
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id1">[1]</a></td><td>This ideal probably won&#8217;t be achieved until auto-configuration is fully
+supported by the Distutils.</td></tr>
+</tbody>
+</table>
+</div>
+
+
+          </div>
+```
+
 html 5 で廃止された属性。当然「代わりに css を使え!」が正論。
 
 ただ…、経験則として table 周りは歴史的にクロスブラウザ問題が頻発してたはず。なので、「html 4 で出力したいなら現状維持、html5 は html5 として対応」が安全、かもしれない。
