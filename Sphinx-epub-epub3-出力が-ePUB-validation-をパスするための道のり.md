@@ -2,5 +2,6 @@
 
 * [[動機と現状|Sphinx epub epub3 出力が ePUB validation をパスするための道のり－動機と現状]]
 * [[容易に解決出来そうなもの|Sphinx epub epub3 出力が ePUB validation をパスするための道のり－容易に解決出来そうなもの]]
-* [[問題点は明らかだが安直には直せない|Sphinx epub epub3 出力が ePUB validation をパスするための道のり－問題点は明らかだが安直には直せない]]
+* 問題点は明らかだが安直には直せない
+ * [[dl、dt、dd の使い方誤り、らしい|Sphinx epub epub3 出力が ePUB validation をパスするための道のり－dl、dt、dd の使い方誤り、らしい]]
 * [[未整理(調査中)|Sphinx epub epub3 出力が ePUB validation をパスするための道のり－未整理]]
