@@ -725,27 +725,3 @@ used to handle the ZIP archives if desired. The .tar.bz2 archives provide the
             
   <div class="section" id="about-these-documents">
 ```
-
-## ERROR(RSC-012) ##
-> Fragment identifier is not defined.
-
-* pos: build/epub3/Python.epub/bugs.xhtml(157,17), etc:
-
-```html
-      </ul>
-    </div>  
-    <div class="footer">
-    &#169; <a href="copyright.xhtml">Copyright</a> 2001-2016, Python Software Foundation.
-    <br />
-    The Python Software Foundation is a non-profit corporation.
-    <a href="https://www.python.org/psf/donations/">Please donate.</a>
-    <br />
-    Last updated on Sep 28, 2016.
-    <a href="#">Found a bug</a>? <!-- error pos (157) -->
-    <br />
-    Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 1.4.6.
-    </div>
-
-  </body>
-</html>
-```
