@@ -858,7 +858,7 @@ can only approximate.</p>
 that will be the numerator and denominator of the resulting fraction.</p>
 ```
 
-# Step1: まずは conf.py の設定を忘れずに #
+# STEP1: まずは conf.py の設定を忘れずに #
 > Error while parsing file 'character content of element
 > "dc:description" invalid; must be a string with length at least 1
 > (actual length was 0)'.
