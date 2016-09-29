@@ -108,6 +108,13 @@ docutils の trunk に html5 対応が入っていることがわかった。試
 **2016-09-29追記:**
 Sphinx 1.5a1、渋川さんが提案中の feature/http5 ([PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805)) のどちらでも、この問題は解消しないらしい。html5 はまだドラフトなのでどれが正しいのかまだわからないのだと思うが、epub バリデータもこれの扱いについては揺れているのであろうか?
 
+**2016-09-29 19:20 :**
+1.5a1、PR#2805 共通で問題となっているのは「copy」「ndash」「rarr」の3つ。うち、「ndash」は sphinx の theme 内に発見。themes/basic/genindex-single.html 内に
+```
+{% trans key=key %}Index &ndash; {{ key }}{% endtrans %}
+```
+が直接埋め込まれている。
+
 
 ## STEP4: 廃止要素のうち置き換えが容易と思われるもの ##
 ### &lt;tt&gt; ###
