@@ -57,3 +57,24 @@ Sphinx 1.5a1 でこの問題は消えた。公式の 1.5 ではこれは発生�
 ```
 
 あれ? これ、別の問題に変わってる? 2度 li を閉じてるのはオカシイ。[W3C の Markup Validation Service](https://validator.w3.org/nu/) ではやっぱり叱られる。
+***
+**2016-09-29 19:30**
+sphinx/themes/basic/genindex-single.html の誤りと思われる:
+```html
+<table style="width: 100%" class="indextable"><tr>
+  {%- for column in entries|slice(2) if column %}
+  <td style="width: 33%; vertical-align: top;"><ul>
+    {%- for entryname, (links, subitems, _) in column %}
+      <li>{{ indexentries(entryname, links) }}</li>
+      {%- if subitems %}
+      <ul>
+      {%- for subentryname, subentrylinks in subitems %}
+        <li>{{ indexentries(subentryname, subentrylinks) }}</li>
+      {%- endfor %}
+      </ul>
+      {%- endif -%}</li>  <!-- この </li> が余計? かな? -->
+    {%- endfor %}
+  </ul></td>
+  {%- endfor %}
+</tr></table>
+```
