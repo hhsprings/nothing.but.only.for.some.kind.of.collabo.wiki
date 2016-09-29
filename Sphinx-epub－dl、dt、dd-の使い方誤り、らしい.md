@@ -65,14 +65,14 @@ sphinx/themes/basic/genindex-single.html の誤りと思われる:
   {%- for column in entries|slice(2) if column %}
   <td style="width: 33%; vertical-align: top;"><ul>
     {%- for entryname, (links, subitems, _) in column %}
-      <li>{{ indexentries(entryname, links) }}</li>
+      <li>{{ indexentries(entryname, links) }}</li>  <!-- この </li> が余計? かな? -->
       {%- if subitems %}
       <ul>
       {%- for subentryname, subentrylinks in subitems %}
         <li>{{ indexentries(subentryname, subentrylinks) }}</li>
       {%- endfor %}
       </ul>
-      {%- endif -%}</li>  <!-- この </li> が余計? かな? -->
+      {%- endif -%}</li>
     {%- endfor %}
   </ul></td>
   {%- endfor %}
