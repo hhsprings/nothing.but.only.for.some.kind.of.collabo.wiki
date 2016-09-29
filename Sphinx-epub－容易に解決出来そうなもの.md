@@ -115,6 +115,31 @@ Sphinx 1.5a1、渋川さんが提案中の feature/http5 ([PR#2805](https://gith
 ```
 が直接埋め込まれている。
 
+**2016-09-29 20:40 :**
+copy、rarr の場所も特定。copy は sphinx の locale に埋め込まれている(js と po に):
+
+```
+#: sphinx/themes/basic/layout.html:189
+#, python-format
+msgid "&copy; <a href=\"%(path)s\">Copyright</a> %(copyright)s."
+msgstr "&copy; <a href=\"%(path)s\">Copyright</a> %(copyright)s."
+```
+
+なお、PO 内には「mdash」も埋め込まれているようだ。
+
+rarr は writers/html.py の中:
+
+```python
+    def depart_desc_type(self, node):
+        pass
+
+    def visit_desc_returns(self, node):
+        self.body.append(' &rarr; ')
+
+    def depart_desc_returns(self, node):
+        pass
+```
+
 
 ## STEP4: 廃止要素のうち置き換えが容易と思われるもの ##
 ### &lt;tt&gt; ###
