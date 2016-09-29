@@ -104,6 +104,11 @@ epub、epub3 ビルダだけの問題とは言えず、もはや html5 ビルダ
 ***
 docutils の trunk に html5 対応が入っていることがわかった。試しに(先の置換をやめつつ) docutils.writers.html5_polyglot に置き換えてみたが、Entity 'xxx' not defined 問題は消えない。公式リリース時には解消するだろうか?
 
+***
+**2016-09-29追記:**
+Sphinx 1.5a1、渋川さんが提案中の feature/http5 ([PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805)) のどちらでも、この問題は解消しないらしい。html5 はまだドラフトなのでどれが正しいのかまだわからないのだと思うが、epub バリデータもこれの扱いについては揺れているのであろうか?
+
+
 ## STEP4: 廃止要素のうち置き換えが容易と思われるもの ##
 ### &lt;tt&gt; ###
 * ERROR(RSC-005):
