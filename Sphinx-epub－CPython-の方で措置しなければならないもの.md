@@ -5,3 +5,8 @@
 5. tools/templates/indexcontent.html が search.xhtml 生成に依存している件については、CPython での措置になるかもしれない。
 
 最初のヤツがタイミングを見計らわないとヘンなことになるので、少し様子をみてから CPython 本家にあげよう。(翻訳プロジェクトに先にあげてしまいたい気もする。)
+***
+**2016-09-30 19:10**
+自分では仮でも修正できない[ul→span→li](https://github.com/hhsprings/nothing.but.only.for.some.kind.of.collabo/wiki/Sphinx-epub%EF%BC%8Dul%E2%86%92span%E2%86%92li)は仮で rst で ..index:: を消してしまい、その他は仮措置を全部入れてみて、バリデータのエラーをゼロ件には出来た。[Google Drive に置いておく](https://drive.google.com/drive/folders/0BxeC8fgTf_eGUWx3V09OOU9QRXM)。
+
+ただ、エラーゼロ件になれば Google Play Books で読めるのかと期待していたがこれはダメ。何か別の原因があるらしい。また、EMS Epub Reader の状況も改善せず。
