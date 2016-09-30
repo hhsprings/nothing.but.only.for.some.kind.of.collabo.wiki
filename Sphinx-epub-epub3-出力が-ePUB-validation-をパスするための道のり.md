@@ -8,8 +8,8 @@
  * [[colgroup に包まれていない col|Sphinx epub－colgroup に包まれていない col]] - 解決(1.5 or 1.6で)
  * [[width, align, valign, cellpadding, cellspacing|Sphinx epub－width, align, valign, cellpadding, cellspacing]] - 解決するだろう? (1.5 or 1.6で)
  * [[ul→span→li|Sphinx epub－ul→span→li]] - 解決しそう。
-* [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]] - CPython の問題か sphinx の問題か悩み中
-* [[Referenced resource could not be found|Sphinx epub－Referenced resource could not be found]] - おそらく sphinx での措置となる
+* [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]] - おそらく sphinx での措置となる
+* [[Referenced resource could not be found|Sphinx epub－Referenced resource could not be found]] - CPython の問題か sphinx の問題か悩み中
 * [[Found a reference to a resource that is not a spine item|Sphinx epub－Found a reference to a resource that is not a spine item]] - 解決(1.5 or 1.6で)
 
 ***
