@@ -42,3 +42,17 @@ CPython のテンプレート tools/templates/indexcontent.html が埋め込ん�
 この search.xhtml は html ビルダでは生成されるが epub ビルダでは生成されない、という問題の模様。
 
 conf.py の書き方も疑われるか?
+
+**2016-09-30 15:05**
+epub ビルダは意図して search ページを生成しないようだ:
+
+```python
+# The epub publisher
+
+class EpubBuilder(StandaloneHTMLBuilder):
+    # ...
+
+    # don't generate search index or include search page
+    search = False
+```
+どうすればいいんだろうかこれは。
