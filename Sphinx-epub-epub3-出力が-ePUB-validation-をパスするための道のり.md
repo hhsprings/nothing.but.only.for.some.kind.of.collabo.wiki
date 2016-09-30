@@ -13,4 +13,4 @@
 * [[Found a reference to a resource that is not a spine item|Sphinx epub－Found a reference to a resource that is not a spine item]] - 解決(1.5 or 1.6で)
 
 ***
-**2016-09-30 17:20 ** Sphinx の問題と思われるものについては全て洗い出しと報告はした。あとは CPython ドキュメントでの措置が必要なものがいくつかあるので、これを整理しておく。→ [[CPython の方で措置しなければならないもの|Sphinx epub－CPython の方で措置しなければならないもの]]
+**2016-09-30 17:20** Sphinx の問題と思われるものについては全て洗い出しと報告はした。あとは CPython ドキュメントでの措置が必要なものがいくつかあるので、これを整理しておく。→ [[CPython の方で措置しなければならないもの|Sphinx epub－CPython の方で措置しなければならないもの]]
