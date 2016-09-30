@@ -33,3 +33,12 @@ Sphinx か CPython 固有か。docutils ではないような気がする。
 <s>渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は解消する。</s>
 解決しない。
 
+**2016-09-30 14:50**
+CPython のテンプレート tools/templates/indexcontent.html が埋め込んでいる:
+```html
+      <p class="biglink"><a class="biglink" href="{{ pathto("search") }}">{% trans %}Search page{% endtrans %}</a><br/>
+         <span class="linkdescr">{% trans %}search this documentation{% endtrans %}</span></p>
+```
+この search.xhtml は html ビルダでは生成されるが epub ビルダでは生成されない、という問題の模様。
+
+conf.py の書き方も疑われるか?
