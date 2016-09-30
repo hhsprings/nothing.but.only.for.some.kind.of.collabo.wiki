@@ -11,3 +11,6 @@
 * [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]] - CPython の問題か sphinx の問題か悩み中
 * [[Referenced resource could not be found|Sphinx epub－Referenced resource could not be found]] - おそらく sphinx での措置となる
 * [[Found a reference to a resource that is not a spine item|Sphinx epub－Found a reference to a resource that is not a spine item]] - 解決(1.5 or 1.6で)
+
+***
+**2016-09-30 17:20 ** Sphinx の問題と思われるものについては全て洗い出しと報告はした。あとは CPython ドキュメントでの措置が必要なものがいくつかあるので、これを整理しておく。→ [[CPython の方で措置しなければならないもの|Sphinx epub－CPython の方で措置しなければならないもの]]
