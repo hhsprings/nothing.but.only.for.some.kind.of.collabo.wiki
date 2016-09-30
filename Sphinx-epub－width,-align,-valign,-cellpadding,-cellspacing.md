@@ -413,4 +413,14 @@ been GPL-compatible; the table below summarizes the various releases.</p>
 **2016-09-30追記:**
 渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は **かなり** 解消する。valign, cellpadding, cellspacing は全て消えた。align と width が残っている。
 
-残っている部分はおそらく CPython が自分で書いているテンプレートの問題と思う。
+残っている部分は CPython が自分で書いているテンプレートの問題。
+
+Doc/tools/templates/indexcontent.html:
+```
+  <table class="contentstable" align="center"><tr>
+    <td width="50%">
+      <p class="biglink"><a class="biglink" href="{{ pathto("whatsnew/" + version) }}">{% trans %}What's new in Python {{ version }}?{% endtrans %}</a><br/>
+        <span class="linkdescr"> {% trans whatsnew_index=pathto("whatsnew/index") %}or <a href="{{ whatsnew_index }}">all "What's new" documents</a> since 2.0{% endtrans %}</span></p>
+<!--ほか全3箇所-->
+```
+どう直せばいいかは sphinx に倣う。まだみてない。
