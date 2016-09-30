@@ -39,3 +39,6 @@ docutils の trunk にある html5 対応を試しに入れてみるとこの問
 ```
 
 てことなので、html4 では colgroup に囲まれていなくても良かったということか。
+***
+**2016-09-30追記:**
+渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は解消する。
