@@ -30,4 +30,6 @@
 Sphinx か CPython 固有か。docutils ではないような気がする。
 ***
 **2016-09-30追記:**
-渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は解消する。
+<s>渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は解消する。</s>
+解決しない。
+
