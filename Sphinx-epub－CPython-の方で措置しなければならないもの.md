@@ -10,3 +10,5 @@
 自分では仮でも修正できない[ul→span→li](https://github.com/hhsprings/nothing.but.only.for.some.kind.of.collabo/wiki/Sphinx-epub%EF%BC%8Dul%E2%86%92span%E2%86%92li)は仮で rst で ..index:: を消してしまい、その他は仮措置を全部入れてみて、バリデータのエラーをゼロ件には出来た。[Google Drive に置いておく](https://drive.google.com/drive/folders/0BxeC8fgTf_eGUWx3V09OOU9QRXM)。
 
 ただ、エラーゼロ件になれば Google Play Books で読めるのかと期待していたがこれはダメ。何か別の原因があるらしい。また、EMS Epub Reader の状況も改善せず。
+
+妙なスクロールエフェクトだけがウリなのかと思ってたが [Magic Scroll](http://www.magicscroll.net/) のフルスクリーンモードが使いやすいことを今更ながら知る。Magic Scroll はこの epub 3 出力、快調。もともと読めてたのかな、これは。
