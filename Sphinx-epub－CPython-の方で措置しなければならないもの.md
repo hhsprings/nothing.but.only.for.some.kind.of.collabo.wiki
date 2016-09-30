@@ -1,6 +1,6 @@
 1. conf.py への追加記述。epub3_description は epub_description にリネームされる予定。
 2. whatsnew/2.6.rst に一箇所だけある invalid URI の fix。
-3. tools/templates/download.html から &gt;tt&lt; を追い出す。code、でもいい気がしてきた。面倒だし。
+3. tools/templates/download.html の &lt;tt&gt; を直す。code、でもいい気がしてきた。面倒だし。
 4. tools/templates/indexcontent.html の align、width をスタイルに追い出す。
 5. tools/templates/indexcontent.html が search.xhtml 生成に依存している件については、CPython での措置になるかもしれない。
 
