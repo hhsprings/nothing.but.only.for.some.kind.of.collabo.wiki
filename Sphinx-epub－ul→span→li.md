@@ -61,6 +61,23 @@ li→p という構造になった模様。
 上でみえている time.xhtml については該当する rst はこうなってる:
 
 ```rest
+An explanation of some terminology and conventions is in order.
+
+.. index:: single: epoch
+
+* The :dfn:`epoch` is the point where the time starts.  On January 1st of that
+  year, at 0 hours, the "time since the epoch" is zero.  For Unix, the epoch is
+  1970.  To find out what the epoch is, look at ``gmtime(0)``.
+
+.. index:: single: Year 2038
+
+* The functions in this module may not handle dates and times before the epoch or
+  far in the future.  The cut-off point in the future is determined by the C
+  library; for 32-bit systems, it is typically in 2038.
+
+.. index::
+   single: Year 2000
+   single: Y2K
 
 .. _time-y2kissues:
 
@@ -70,4 +87,10 @@ li→p という構造になった模様。
   can parse 2-digit years when given ``%y`` format code.  When 2-digit years are
   parsed, they are converted according to the POSIX and ISO C standards: values
   69--99 are mapped to 1969--1999, and values 0--68 are mapped to 2000--2068.
+
+.. index::
+   single: UTC
+   single: Coordinated Universal Time
+   single: Greenwich Mean Time
 ```
+「`_time-y2kissues`」のほうではなく「`.. index::`」の方の問題なのかな、そのようにみえる。
