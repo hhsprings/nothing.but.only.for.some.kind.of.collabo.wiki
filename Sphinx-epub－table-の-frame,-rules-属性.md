@@ -142,5 +142,5 @@ from docutils.writers.html5_polyglot import Writer, HTMLTranslator as BaseTransl
 
 ただ、この置き換えは別のエラーを少し増やしてしまう模様。ちゃんと公式版が出るまで待ったほうが良いのは確かなようだ。
 ***
-**2016-09-29追記:**
+**2016-09-30追記:**
 渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は解消する。
