@@ -1005,3 +1005,13 @@ support from CCP Games.  Those optimizations added at this sprint are specially
 marked in the following list.</p>
 <ul class="simple">
 ```
+***
+**2016-09-30**
+Fragment が単独の「#」のものについては新しい sphinx で考慮され、問題がなくなる。
+
+残りはどうやら全て「.. cmdoption:: 」関係らしい。これ、
+```
+c:\Users\hhsprings\cpython-v3.5.2\Doc\whatsnew\3.0.rst:905: WARNING: unknown option: -3
+```
+のように警告を受けている。CPython ドキュメントが何か使い方を間違っているのか、それとも sphinx に何か問題があるのか。
+
