@@ -1019,3 +1019,6 @@ c:\Users\hhsprings\cpython-v3.5.2\Doc\whatsnew\3.0.rst:905: WARNING: unknown opt
 コマンドラインオプション -? へのリンクは少なくとも html をブラウザで読む限りは何か不都合が起きているわけではない。
 
 バリデータがちょんぼ、てことはない?
+
+**2016-09-30 16:20**
+I got it. これ、urlencode しなきゃダメなヤツじゃないかな? 「?」は parameter part なはず。
