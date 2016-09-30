@@ -3,6 +3,8 @@
 3. tools/templates/download.html の &lt;tt&gt; を直す。code、でもいい気がしてきた。面倒だし。
 4. tools/templates/indexcontent.html の align、width をスタイルに追い出す。
 5. tools/templates/indexcontent.html が search.xhtml 生成に依存している件については、CPython での措置になるかもしれない。
+6. **2016-09-30 20:45** 書き忘れていた。latex 関連のオプションが変更になっているので、conf.py と Makefile に手を入れる必要がある(まだ DeprecatedWarning だがいずれにせよやらなければならなくはなる)。
+
 
 最初のヤツがタイミングを見計らわないとヘンなことになるので、少し様子をみてから CPython 本家にあげよう。(翻訳プロジェクトに先にあげてしまいたい気もする。)
 ***
