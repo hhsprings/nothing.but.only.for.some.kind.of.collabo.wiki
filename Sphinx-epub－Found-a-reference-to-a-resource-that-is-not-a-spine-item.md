@@ -28,3 +28,6 @@
 ```
 
 Sphinx か CPython 固有か。docutils ではない気がする。
+
+**2016-09-30 11:10**
+[PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は解消。なんだろう、sphinx の問題と思ってなかったので意外だ。
