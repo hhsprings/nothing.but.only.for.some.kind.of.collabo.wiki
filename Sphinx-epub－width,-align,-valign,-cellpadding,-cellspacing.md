@@ -409,3 +409,8 @@ been GPL-compatible; the table below summarizes the various releases.</p>
 <th class="head">Year</th>
 <th class="head">Owner</th>
 ```
+***
+**2016-09-30追記:**
+渋川さんが提案中の [PR#2805](https://github.com/sphinx-doc/sphinx/pull/2805) でこの問題は **かなり** 解消する。
+
+残っている部分はおそらく CPython が自分で書いているテンプレートの問題と思う。
