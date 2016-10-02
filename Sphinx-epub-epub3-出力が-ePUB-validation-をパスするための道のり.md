@@ -1,7 +1,7 @@
 たぶん長い道のり。- 2016/09/29追記: Sphinx 1.5 で状況が劇的に変わる可能性あり。html5 ビルダが用意されつつあるらしい。
 
 * [[動機と現状|Sphinx epub－動機と現状]]
-* [[容易に解決出来そうなもの|Sphinx epub－容易に解決出来そうなもの]] - ほぼ解決?
+* [[容易に解決出来そうなもの|Sphinx epub－容易に解決出来そうなもの]] - ほぼ解決? (実体参照についての [issue](https://github.com/sphinx-doc/sphinx/issues/2985)。)
 * 問題点は明らかだが安直には直せない
  * [[dl、dt、dd の使い方誤り、らしい|Sphinx epub－dl、dt、dd の使い方誤り、らしい]] - [解決するだろう(1.5 or 1.6で)](https://github.com/sphinx-doc/sphinx/issues/2984)
  * [[table の frame, rules 属性|Sphinx epub－table の frame, rules 属性]] - 解決(1.5 or 1.6で)
