@@ -9,7 +9,7 @@
  * [[width, align, valign, cellpadding, cellspacing|Sphinx epub－width, align, valign, cellpadding, cellspacing]] - 解決するだろう? (1.5 or 1.6で)
  * [[ul→span→li|Sphinx epub－ul→span→li]] - 解決しそう。
 * [[Fragment identifier is not defined|Sphinx epub－Fragment identifier is not defined]] - [sphinx での措置となる](https://github.com/sphinx-doc/sphinx/issues/3000)
-* [[Referenced resource could not be found|Sphinx epub－Referenced resource could not be found]] - CPython の問題か sphinx の問題か悩み中
+* [[Referenced resource could not be found|Sphinx epub－Referenced resource could not be found]] - [CPython template に手を入れる](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!topic/sphinx-users-jp/G5DxNU_Aes0)
 * [[Found a reference to a resource that is not a spine item|Sphinx epub－Found a reference to a resource that is not a spine item]] - 解決(1.5 or 1.6で)
 
 ***
