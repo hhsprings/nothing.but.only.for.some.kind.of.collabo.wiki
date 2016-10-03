@@ -4,6 +4,7 @@
 4. tools/templates/indexcontent.html の align、width をスタイルに追い出す。
 5. tools/templates/indexcontent.html が search.xhtml 生成に依存している件については、CPython での措置になるかもしれない。
   * `{% if not embedded %} ... {% endif %}` で囲む。- 2016-10-01。
+    * これ、「download」関係もそうかもしれない。全部みてみないとわからないが、本家がそこまで気を回してない可能性もある。
 6. **2016-09-30 20:45** 書き忘れていた。latex 関連のオプションが変更になっているので、conf.py と Makefile に手を入れる必要がある(まだ DeprecatedWarning だがいずれにせよやらなければならなくはなる)。
 7. とにかく翻訳のインラインマークアップに適切に空白が入れられていない箇所を根絶する。全てが epub バリデーションエラーを引き起こすわけではないが、潰したほうがいい。 - 2016-10-01。
 
