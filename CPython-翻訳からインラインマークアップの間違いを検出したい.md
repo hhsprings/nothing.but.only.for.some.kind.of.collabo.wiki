@@ -37,7 +37,19 @@ def _check_minimal(toks):
     errors = []
 
     targs = (Token.Name.Attribute, Token.Name.Variable, Token.Generic.Strong)
-    toks = list(toks)
+    orig_toks = list(toks)
+    pend = None
+    toks = []
+    # 結構いやらしい lexer だ…。 `` をくっつけたりばらしたりしちゃう。直したいなぁ…。
+    for (tok, s) in orig_toks:
+        if not pend and s == '`':
+            pend = s
+        elif pend and s == '`':
+            toks.append((tok, '``'))
+            pend = None
+        else:
+            toks.append((tok, s))
+
     for i, (tok, s) in enumerate(toks[1:]):
         p_tok, p_s = toks[i]
         if p_tok == Token.Text and tok in targs:
@@ -46,7 +58,28 @@ def _check_minimal(toks):
         elif tok == Token.Text and p_tok in targs:
             if s and category(s[0])[0] not in ("P", "Z", "C"):
                 errors.append(u"".join((p_s, s)))
+    # check 2
+    stack = []
+    for i, (tok, s) in enumerate(toks):
+        if not stack and tok == Token.Literal.String and s == "``":
+            if i > 0:
+                p_tok, p_s = toks[i - 1]
+                if p_s and category(p_s[-1])[0] not in ("P", "Z", "C"):
+                    errors.append(u"".join((p_s, s)))
+                    break
+            stack.append((tok, s))
+        elif stack and tok == Token.Literal.String and (stack[-1][1] == s):
+            if i < len(toks) - 1:
+                n_tok, n_s = toks[i + 1]
+                if n_s and category(n_s[0])[0] not in ("P", "Z", "C"):
+                    errors.append(u"".join((stack[0][1], stack[1][1], s)))
+                    break
+            stack = []
+        elif stack:
+            stack.append((tok, s))
+
     #if errors:
+    #    print(toks)
     #    print(" /// ".join(errors))
     return errors
 
@@ -83,3 +116,4 @@ if __name__ == '__main__':
                 src = path.join(root, fn).replace("\\", "/")
                 check(src)
 ```
+あんましマジメに書く気がないのでかなり滅茶苦茶。気にすんな。(つーか気にする人は自分で書けばよろしい。)
