@@ -68,7 +68,7 @@ def _check_minimal(toks):
                     errors.append(u"".join((p_s, s)))
                     break
             stack.append((tok, s))
-        elif stack and tok == Token.Literal.String and (stack[-1][1] == s):
+        elif stack and tok == Token.Literal.String and (stack[0][1] == s):
             if i < len(toks) - 1:
                 n_tok, n_s = toks[i + 1]
                 if n_s and category(n_s[0])[0] not in ("P", "Z", "C"):
