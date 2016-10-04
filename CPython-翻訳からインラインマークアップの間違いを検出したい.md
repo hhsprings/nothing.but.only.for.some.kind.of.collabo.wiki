@@ -50,38 +50,48 @@ def _check_minimal(toks):
         else:
             toks.append((tok, s))
 
+    def _last_nonsep(s_):
+        return s_ and category(s_[-1])[0] not in ("P", "Z", "C")
+    def _first_nonsep(s_):
+        return s_ and category(s_[0])[0] not in ("P", "Z", "C")
+
     for i, (tok, s) in enumerate(toks[1:]):
         p_tok, p_s = toks[i]
         if p_tok == Token.Text and tok in targs:
-            if p_s and category(p_s[-1])[0] not in ("P", "Z", "C"):
+            if _last_nonsep(p_s):
                 errors.append(u"".join((p_s, s)))
+                break
         elif tok == Token.Text and p_tok in targs:
-            if s and category(s[0])[0] not in ("P", "Z", "C"):
+            if _first_nonsep(s):
                 errors.append(u"".join((p_s, s)))
+                break
     # check 2
     stack = []
     for i, (tok, s) in enumerate(toks):
         if not stack and tok == Token.Literal.String and s == "``":
             if i > 0:
                 p_tok, p_s = toks[i - 1]
-                if p_s and category(p_s[-1])[0] not in ("P", "Z", "C"):
+                if _last_nonsep(p_s):
                     errors.append(u"".join((p_s, s)))
                     break
             stack.append((tok, s))
         elif stack and tok == Token.Literal.String and (stack[0][1] == s):
             if i < len(toks) - 1:
                 n_tok, n_s = toks[i + 1]
-                if n_s and category(n_s[0])[0] not in ("P", "Z", "C"):
+                if _first_nonsep(n_s):
                     errors.append(u"".join((stack[0][1], stack[1][1], s)))
                     break
             stack = []
         elif stack:
             stack.append((tok, s))
 
+    #if stack:
+    #    print(stack)
+
     #if errors:
     #    print(toks)
     #    print(" /// ".join(errors))
-    return errors
+    return errors or stack
 
 
 def check(pofn):
