@@ -81,7 +81,7 @@ def setup(app):
 
     app.add_config_value('linklist_showrawsource', True, None)
 ```
-どうも欲しいのが全部取れてるわけでもなさそうだなぁ…。
+どうも欲しいのが全部取れてるわけでもなさそうだなぁ…。まだやること多そうだ。
 
 これを regist しないといけないので application.py に:
 ```python
