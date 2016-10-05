@@ -6,8 +6,82 @@
 
 builders に以下の「linklist.py」を追加:
 ```python
-# under construction...
+# -*- coding: utf-8 -*-
+"""
+    sphinx.builders.linklist
+    ~~~~~~~~~~~~~~~~~~~~~~~~
+
+    Plain-text Sphinx builder.
+
+    :copyright: Copyright 2007-2016 by the Sphinx team, see AUTHORS.
+    :license: BSD, see LICENSE for details.
+"""
+
+import codecs
+from os import path
+from collections import defaultdict
+
+from sphinx.builders import Builder
+from docutils import nodes
+
+
+class LinkListBuilder(Builder):
+    name = 'linklist'
+    allow_parallel = True
+
+    def init(self):
+        open(path.join(self.outdir, 'output.txt'), 'w').close()
+
+    def get_target_uri(self, docname, typ=None):
+        return ''
+
+    def get_outdated_docs(self):
+        return self.env.found_docs
+
+    def prepare_writing(self, docnames):
+        return
+
+    def write_doc(self, docname, doctree):
+        self.info()
+
+        res = defaultdict(list)
+        for node in doctree.traverse(nodes.reference):
+            if 'refuri' not in node or not node['refuri']:
+                continue
+            refuri = node['refuri']
+            lineno, rawsource = None, None
+            while not lineno:
+                lineno, rawsource = node.line, node.rawsource
+                node = node.parent
+            res[(lineno, rawsource)].append(refuri)
+
+        output = codecs.open(path.join(self.outdir, 'output.txt'), 'a', 'utf-8')
+        output.write(u"{}\n{}\n".format(docname, '=' * len(docname)))
+
+        for lineno, rawsource in sorted(res):
+            if self.app.config.linklist_showrawsource:
+                output.write(
+                    u"* line: {}\n\n  * rawsource: {}\n\n".format(
+                        lineno, rawsource.replace("\n", " ")))
+            else:
+                output.write(
+                    u"* line: {}\n\n".format(lineno))
+            for refuri in sorted(list(set(res[(lineno, rawsource)]))):
+                output.write(
+                    u"  * uri: '{}'\n\n".format(refuri))
+
+        output.close()
+
+    def finish(self):
+        pass
+
+
+def setup(app):
+    app.add_builder(LinkListBuilder)
+
+    app.add_config_value('linklist_showrawsource', True, None)
 ```
+どうも欲しいのが全部取れてるわけでもなさそうだなぁ…。
 
 これを regist しないといけないので application.py に:
 ```python
@@ -23,7 +97,32 @@ builtin_extensions = (
 
 結果は `build/linklist/output.txt` に。意味はないけれどフォーマットは rest。こんな:
 ```rest
-# under construction...
+library/subprocess
+==================
+* line: 10
+
+  * rawsource: **Source code:** :source:`Lib/subprocess.py`
+
+  * uri: 'https://hg.python.org/cpython/file/3.5/Lib/subprocess.py'
+
+* line: 26
+
+  * rawsource: :pep:`324` -- PEP proposing the subprocess module
+
+  * uri: 'https://www.python.org/dev/peps/pep-0324'
+
+* line: 128
+
+  * rawsource: Special value that can be used as the *stdin*, *stdout* or *stderr* argument to :class:`Popen` and indicates that the special file :data:`os.devnull` will be used.
+
+  * uri: '#os.devnull'
+
+* line: 230
+
+  * rawsource: *args* is required for all calls and should be a string, or a sequence of program arguments. Providing a sequence of arguments is generally preferred, as it allows the module to take care of any required escaping and quoting of arguments (e.g. to permit spaces in file names). If passing a single string, either *shell* must be :const:`True` (see below) or else the string must simply name the program to be executed without specifying any arguments.
+
+  * uri: '#True'
+
 ```
 
 「原文との違いは?」については conf.py の locale 設定をつけ外しして双方で起動して diff を取る、ということ。
