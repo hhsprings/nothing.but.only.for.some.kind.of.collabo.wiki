@@ -61,11 +61,11 @@ class LinkListBuilder(Builder):
         for lineno, rawsource in sorted(res):
             if self.app.config.linklist_showrawsource:
                 output.write(
-                    u"* line: {}\n\n  * rawsource: {}\n\n".format(
-                        lineno, rawsource.replace("\n", " ")))
+                    u"* pos: {}({})\n\n  * rawsource: {}\n\n".format(
+                        docname, lineno, rawsource.replace("\n", " ")))
             else:
                 output.write(
-                    u"* line: {}\n\n".format(lineno))
+                    u"* pos: {}({})\n\n".format(docname, lineno))
             for refuri in sorted(list(set(res[(lineno, rawsource)]))):
                 output.write(
                     u"  * uri: '{}'\n\n".format(refuri))
@@ -99,29 +99,47 @@ builtin_extensions = (
 ```rest
 library/subprocess
 ==================
-* line: 10
+* pos: library/subprocess(10)
 
   * rawsource: **Source code:** :source:`Lib/subprocess.py`
 
   * uri: 'https://hg.python.org/cpython/file/3.5/Lib/subprocess.py'
 
-* line: 26
+* pos: library/subprocess(26)
 
   * rawsource: :pep:`324` -- PEP proposing the subprocess module
 
   * uri: 'https://www.python.org/dev/peps/pep-0324'
 
-* line: 128
+* pos: library/subprocess(128)
 
   * rawsource: Special value that can be used as the *stdin*, *stdout* or *stderr* argument to :class:`Popen` and indicates that the special file :data:`os.devnull` will be used.
 
   * uri: '#os.devnull'
 
-* line: 230
+* pos: library/subprocess(230)
 
   * rawsource: *args* is required for all calls and should be a string, or a sequence of program arguments. Providing a sequence of arguments is generally preferred, as it allows the module to take care of any required escaping and quoting of arguments (e.g. to permit spaces in file names). If passing a single string, either *shell* must be :const:`True` (see below) or else the string must simply name the program to be executed without specifying any arguments.
 
   * uri: '#True'
+
+* pos: library/subprocess(238)
+
+  * rawsource: *stdin*, *stdout* and *stderr* specify the executed program's standard input, standard output and standard error file handles, respectively.  Valid values are :data:`PIPE`, :data:`DEVNULL`, an existing file descriptor (a positive integer), an existing file object, and ``None``.  :data:`PIPE` indicates that a new pipe to the child should be created.  :data:`DEVNULL` indicates that the special file :data:`os.devnull` will be used.  With the default settings of ``None``, no redirection will occur; the child's file handles will be inherited from the parent.  Additionally, *stderr* can be :data:`STDOUT`, which indicates that the stderr data from the child process should be captured into the same file handle as for *stdout*.
+
+  * uri: '#os.devnull'
+
+* pos: library/subprocess(256)
+
+  * rawsource: If *universal_newlines* is ``True``, these file objects will be opened as text streams in :term:`universal newlines` mode using the encoding returned by :func:`locale.getpreferredencoding(False) <locale.getpreferredencoding>`.  For *stdin*, line ending characters ``'\n'`` in the input will be converted to the default line separator :data:`os.linesep`.  For *stdout* and *stderr*, all line endings in the output will be converted to ``'\n'``.  For more information see the documentation of the :class:`io.TextIOWrapper` class when the *newline* argument to its constructor is ``None``.
+
+  * uri: '#io.TextIOWrapper'
+
+  * uri: '#locale.getpreferredencoding'
+
+  * uri: '#os.linesep'
+
+  * uri: '#term-universal-newlines'
 
 ```
 
