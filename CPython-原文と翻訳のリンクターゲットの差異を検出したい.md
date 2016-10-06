@@ -149,7 +149,7 @@ library/subprocess
 
 それと出力の形式の柔軟性であるとか、そういったちょっとした要望が膨らみそうであることも考えると、こんな小さなものでも sphinx デベロッパの負担を上げてしまうのは間違いないので。やるならかなり完成度の高いものにしないと。てわけで「ワタシ的にはこれで十分」だけれども「あなた的にはきっとそうではない」、ゆえに、「公式に貢献するつもりはなし」が結論。使いたい人はこっからコピーして使ってくれればいいし、あるいは本気で sphinx チームに貢献しようと思う人は、是非貢献して欲しい。
 
-## メモ
+## メモ1
 sphinx に何か問題がありそう? 以下原文と翻訳の対応:
 ```
 For now, all we want to be able to do is to create new :class:`Noddy` objects. To enable object creation, we have to provide a :c:member:`~PyTypeObject.tp_new` implementation. In this case, we can just use the default implementation provided by the API function :c:func:`PyType_GenericNew`. We'd like to just assign this to the :c:member:`~PyTypeObject.tp_new` slot, but we can't, for portability sake, On some platforms or compilers, we can't statically initialize a structure member with a function defined in another C module, so, instead, we'll assign the :c:member:`~PyTypeObject.tp_new` slot in the module initialization function just before calling :c:func:`PyType_Ready`::
@@ -160,3 +160,8 @@ For now, all we want to be able to do is to create new :class:`Noddy` objects. T
 ```
 
 この最後の :c:func:`PyType_Ready` をどうも i18n で拾えていない模様。(PyType_Ready の元の方の問題かもしれないので、だとすれば sphinx ではなく CPython 翻訳の問題。)
+
+## メモ2
+FAQ/extending に原文では :c:func:`PyListSize` を指している箇所がある(これは原文の誤り)。翻訳では正しく :c:func:`PyList_Size` を指している。これは本家に言うべきだろう。
+
+
