@@ -148,3 +148,15 @@ library/subprocess
 つまり「ひとまずこれで sphinx にコード貢献するつもりはない」の意味がまさにこれ。この手作業感を嫌う人にはこのビルダは一ビットの役にも立たぬ、と思うであろうし、「ほんの少しでもチェックを楽出来れば」と満足できる人にはこれでも相当に助かる、という、評価がかなり人によって変わるはずのものだから。だって理想は sphinx 本体が自動で原文との差異を検出して警告でも出してくれること、だもの。
 
 それと出力の形式の柔軟性であるとか、そういったちょっとした要望が膨らみそうであることも考えると、こんな小さなものでも sphinx デベロッパの負担を上げてしまうのは間違いないので。やるならかなり完成度の高いものにしないと。てわけで「ワタシ的にはこれで十分」だけれども「あなた的にはきっとそうではない」、ゆえに、「公式に貢献するつもりはなし」が結論。使いたい人はこっからコピーして使ってくれればいいし、あるいは本気で sphinx チームに貢献しようと思う人は、是非貢献して欲しい。
+
+## メモ
+sphinx に何か問題がありそう? 以下原文と翻訳の対応:
+```
+For now, all we want to be able to do is to create new :class:`Noddy` objects. To enable object creation, we have to provide a :c:member:`~PyTypeObject.tp_new` implementation. In this case, we can just use the default implementation provided by the API function :c:func:`PyType_GenericNew`. We'd like to just assign this to the :c:member:`~PyTypeObject.tp_new` slot, but we can't, for portability sake, On some platforms or compilers, we can't statically initialize a structure member with a function defined in another C module, so, instead, we'll assign the :c:member:`~PyTypeObject.tp_new` slot in the module initialization function just before calling :c:func:`PyType_Ready`::
+```
+
+```
+とりあえずやりたいのは、この :class:`Noddy` オブジェクトを新しく作れるようにすることです。オブジェクトの作成を許可するには、 :c:member:`~PyTypeObject.tp_new` の実装を提供する必要があります。今回は、 API 関数によって提供されるデフォルトの実装 :c:func:`PyType_GenericNew` を使うだけにしましょう。これを単に :c:member:`~PyTypeObject.tp_new` スロットに代入すればよいのですが、これは互換上の理由からできません。プラットフォームやコンパイラによっては、構造体メンバの初期化に別の場所で定義されている C の関数を代入することはできないのです。なので、この :c:member:`~PyTypeObject.tp_new` の値はモジュール初期化用の関数で代入します。 :c:func:`PyType_Ready` を呼ぶ直前です::
+```
+
+この最後の :c:func:`PyType_Ready` をどうも i18n で拾えていない模様。(PyType_Ready の元の方の問題かもしれないので、だとすれば sphinx ではなく CPython 翻訳の問題。)
