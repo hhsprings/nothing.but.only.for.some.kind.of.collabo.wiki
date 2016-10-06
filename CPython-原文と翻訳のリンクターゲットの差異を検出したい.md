@@ -164,4 +164,18 @@ For now, all we want to be able to do is to create new :class:`Noddy` objects. T
 ## メモ2
 FAQ/extending に原文では :c:func:`PyListSize` を指している箇所がある(これは原文の誤り)。翻訳では正しく :c:func:`PyList_Size` を指している。これは本家に言うべきだろう。
 
+## メモ3
+原文:
+```
+A new type called :class:`~types.CoroutineType`, which is used for :term:`coroutine` objects created by :keyword:`async def` functions. (Contributed by Yury Selivanov in :issue:`24400`.)
+```
+
+翻訳:
+```
+新たに型 :class:`~types.CoroutineType` が追加されました。
+:keyword:`async def` 関数で作られた :term:`coroutine` オブジェクトに使われます。
+(Contributed by Yury Selivanov in :issue:`24400`.)
+```
+
+この状態で「(Contributed by」部分が丸ごと消えてしまった。「(Contributed by」部分の前の改行を取り払ってみて、これで直るようなら多分 sphinx i18n が何かおかしい。穴が開くほど眺めてみても、上の翻訳に間違いがあるようにはみえない、ので、改行と関係なくても sphinx の問題という気はするけれど、改行有無で振る舞いが変わるのと変わらないのとでは若干性質が違うので、ちょっと様子見。
 
