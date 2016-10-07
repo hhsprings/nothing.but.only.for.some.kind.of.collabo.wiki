@@ -16,3 +16,5 @@
 **2016-09-30 17:20** Sphinx の問題と思われるものについては全て洗い出しと報告はした。あとは CPython ドキュメントでの措置が必要なものがいくつかあるので、これを整理しておく。→ [[CPython の方で措置しなければならないもの|Sphinx epub－CPython の方で措置しなければならないもの]]
 ***
 [[sphinxのほうのissuesメモ|Sphinx epub－sphinxのほうのissuesメモ]]
+***
+[[CPython で生成した epub 3 現物|Sphinx epub－CPython で生成した epub 3 現物]]
