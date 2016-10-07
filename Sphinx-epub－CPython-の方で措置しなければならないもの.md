@@ -1,7 +1,7 @@
 1. conf.py への追加記述。epub3_description は epub_description にリネームされる予定。
 2. whatsnew/2.6.rst に一箇所だけある invalid URI の fix。
 3. tools/templates/download.html の &lt;tt&gt; を直す。code、でもいい気がしてきた。面倒だし。
-4. tools/templates/indexcontent.html の align、width をスタイルに追い出す。
+4. tools/templates/indexcontent.html の align、width をスタイルに追い出す。→ [sphinx の措置](https://github.com/sphinx-doc/sphinx/commit/9719a4cb211cfb2c02b27d966d948228766d310d)に倣う。
 5. tools/templates/indexcontent.html が search.xhtml 生成に依存している件については、CPython での措置になるかもしれない。
   * `{% if not embedded %} ... {% endif %}` で囲む。- 2016-10-01。
     * これ、「download」関係もそうかもしれない。全部みてみないとわからないが、本家がそこまで気を回してない可能性もある。
