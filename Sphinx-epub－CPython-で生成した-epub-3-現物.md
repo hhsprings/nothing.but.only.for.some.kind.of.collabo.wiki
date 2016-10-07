@@ -10,4 +10,4 @@
 
 ***
 * 表紙情報:
-  * epub ビルダの `epub_cover` じゃないんだろうか? 「画像」?
+  * epub ビルダの `config.epub_cover` に `image, html_tmpl` をセットする。
